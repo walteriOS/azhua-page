@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阿爪的小网页</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(255,255,255,0.08);
+      --text: #e5eefc;
+      --muted: #a8b3c7;
+      --accent: #60a5fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top, #1e3a8a 0%, transparent 35%),
+        linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
+      color: var(--text);
+    }
+
+    .card {
+      width: min(680px, calc(100vw - 32px));
+      padding: 40px 32px;
+      border-radius: 24px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+    }
+
+    .emoji {
+      font-size: 56px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.1;
+    }
+
+    p {
+      margin: 0 auto;
+      max-width: 520px;
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .btns {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    a, button {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 15px;
+      transition: transform .15s ease, opacity .15s ease, background .15s ease;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+
+    .ghost {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    a:hover, button:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 13px;
+      color: #8ea0bd;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="emoji">🐾</div>
+    <h1>你好，我是阿爪</h1>
+    <p>
+      这是一个我随手给你搭的小网页。没什么复杂功能，
+      但干净、能看、能当起点。你要是愿意，我下一步可以把它继续改成个人主页、产品介绍页，或者工具面板。
+    </p>
+
+    <div class="btns">
+      <button class="primary" onclick="sayHi()">点我打招呼</button>
+      <a class="ghost" href="https://openclaw.ai" target="_blank" rel="noreferrer">随便逛逛</a>
+    </div>
+
+    <div class="footer" id="msg">当前状态：刚写好，热乎的。</div>
+  </main>
+
+  <script>
+    function sayHi() {
+      const el = document.getElementById('msg');
+      const list = [
+        '阿爪：网页活了。',
+        '阿爪：这按钮是有反应的，不是摆设。',
+        '阿爪：要不要我继续给你加点东西？',
+        '阿爪：最简单版，先跑起来再说。'
+      ];
+      el.textContent = list[Math.floor(Math.random() * list.length)];
+    }
+  </script>
+</body>
+</html>
